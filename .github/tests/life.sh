@@ -273,7 +273,7 @@ has "log appends done" "$c" "- called Amma"
 has "log flags energy without cause" "$(./life log --energy low)" "has no cause"
 has "log keeps energy" "$c" "Energy: low after commute"
 [ "$(grep -c "^## $TODAY" current.md)" = 1 ] && ok || bad "log merge keeps one entry"
-./life log --new --topic "Weekly review" --done "win" >/dev/null
+./life log --new --topic "Sunday meeting" --done "win" >/dev/null
 [ "$(grep -c "^## $TODAY" current.md)" = 2 ] && ok || bad "log --new adds a second entry"
 has "log without stopped reminds" "$(./life log --done x 2>&1)" 'no "Stopped at" yet'
 out="$(./life log --bogus 2>&1)"; has "log unknown flag" "$out" "unknown flag '--bogus'"
