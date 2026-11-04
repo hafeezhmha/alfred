@@ -6,3 +6,4 @@ private/
 .life/*
 !.life/SETUP_NEEDED
 .claude/.adhd-always
+.claude/.now-only

@@ -273,7 +273,8 @@ you already trust (calendar, task app) works best, even with the laptop shut.
 Some brains trust what they can see. ALFRED can keep a quiet page open in
 your browser: where you left off, today's line from Sunday (in ADHD mode,
 one first step under it), Now with a "done" button each, and a box to jot a
-thought into the Inbox.
+thought into the Inbox. Tell ALFRED you only want to see Now, and the page
+leaves out Waiting and Done (it creates `.claude/.now-only`).
 
 ```
 ./life page        open it now

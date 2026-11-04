@@ -2,10 +2,11 @@
 """ALFRED's page: a calm view of today in the browser, served on loopback.
 
 The markdown files are the only source; this keeps no state of its own. It
-reads queue.md, week.md, current.md, the name in AGENTS.md and whether ADHD
-mode is on (.claude/.adhd-always, its reading rules), and it writes
-only by running ./life (done, add), so ids, dates and the Now limit stay the
-launcher's job. Standard library only. Run it through the launcher:
+reads queue.md, week.md, current.md, the name in AGENTS.md, whether ADHD
+mode is on (.claude/.adhd-always, its reading rules) and whether they see only
+Now (.claude/.now-only: no Waiting or Done), and it writes only by running
+./life (done, add), so ids, dates and the Now limit stay the launcher's job.
+Standard library only. Run it through the launcher:
 
   ./life page          open it now (starts the server if needed)
   ./life page on|off   open it at every session start, or stop it
@@ -211,6 +212,9 @@ def render():
 
     done = items(queue, "Done this week")
     done_card = fold(f"done this week ({len(done)})", '<ul class="plain wins">' + "".join(f"<li>{inline(d)}</li>" for d in done) + "</ul>") if done else ""
+
+    if (ROOT / ".claude" / ".now-only").exists():  # "never show more than Now unless asked"
+        waiting_card = done_card = ""
 
     body = (hud + '<div class="cols">'
             f'<div class="col">{now_card}{week_card}</div>'

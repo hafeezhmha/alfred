@@ -792,6 +792,16 @@ if command -v python3 >/dev/null && command -v curl >/dev/null; then
   has "ADHD mode: the page ends on n1 as the first step" "$(python3 -I .claude/page.py html)" '<p class="lab">first step</p><p class="next"><b>Retry tests from case 3'
   ./life log --stopped "open the fixtures file" >/dev/null
   has "today's stopped-at point is the first step" "$(python3 -I .claude/page.py html)" '<p class="lab">first step</p><p class="next"><b>open the fixtures file'
+  fresh setup
+  out="$(python3 -I .claude/page.py html)"
+  has "page shows Waiting" "$out" "<summary>waiting on (2)</summary>"
+  has "and Done this week" "$out" "<summary>done this week (2)</summary>"
+  touch .claude/.now-only
+  out="$(python3 -I .claude/page.py html)"
+  lacks "only Now: the page hides Waiting" "$out" "Tailor: blouse fitting"
+  lacks "and Done this week" "$out" "Badminton Saturday"
+  has "and still shows Now with its done buttons" "$out" '<span class="txt">Retry tests from case 3'
+  has "each one" "$out" 'class="done" data-t="Book the Passport Seva'
 fi
 
 # --- help is agent-first

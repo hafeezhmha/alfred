@@ -586,7 +586,7 @@ cmd_guard() { # pre-commit hook in the template's development clone: git config 
   why=""
   git diff --cached --name-status | grep -Eq '^D[[:space:]]+\.life/SETUP_NEEDED$' && why="$why
   .life/SETUP_NEEDED is deleted, so setup ran here"
-  extra="$(git diff --cached --name-only --diff-filter=ACMR | grep -E '^(private/|\.life/|\.claude/\.adhd-always$)' | grep -vx '\.life/SETUP_NEEDED' || true)"
+  extra="$(git diff --cached --name-only --diff-filter=ACMR | grep -E '^(private/|\.life/|\.claude/\.adhd-always$|\.claude/\.now-only$)' | grep -vx '\.life/SETUP_NEEDED' || true)"
   [ -z "$extra" ] || why="$why
   personal state files: $(echo $extra)"
   staged="$(git diff --cached --name-only)"
