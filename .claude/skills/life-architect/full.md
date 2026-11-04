@@ -217,7 +217,9 @@ Only after an explicit yes. Then write:
    private/support.md" if they shared any, ritual choices and times,
    personal rules, things never to suggest.
 6. ADHD flag: create `.claude/.adhd-always` if they said yes; delete it if
-   they said no.
+   they said no. Now-only flag: create `.claude/.now-only` if they want to
+   see only Now ("never show more than Now unless asked"), so the page hides
+   Waiting and Done; delete it if not.
 7. Delete `.life/SETUP_NEEDED`, `.life/setup-progress.md` and
    `.life/to-learn.md` (a full setup covers it).
 8. If they chose a nudge: `./life nudge on HH:MM` (add `private` if chosen),

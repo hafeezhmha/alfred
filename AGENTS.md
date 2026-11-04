@@ -171,10 +171,12 @@ person has not confirmed. Propose it; they decide.
 ## Output and pages
 
 ADHD mode is on while `.claude/.adhd-always` exists; "adhd mode on" loads
-`.claude/skills/i-have-adhd/SKILL.md` for one session. When a plan, review or
-decision tree is clearer as a page, offer the `lavish` skill: never uninvited,
-never in daily planning, wrap-up or `/stuck`, never if "pages: no", never its
-`share` command.
+`.claude/skills/i-have-adhd/SKILL.md` for one session. While
+`.claude/.now-only` exists, `./life page` hides Waiting and Done: create it
+when they want to see only Now, delete it when they want the rest back. When
+a plan, review or decision tree is clearer as a page, offer the `lavish`
+skill: never uninvited, never in daily planning, wrap-up or `/stuck`, never
+if "pages: no", never its `share` command.
 
 ## Commands
 
