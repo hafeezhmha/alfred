@@ -340,9 +340,9 @@ document.querySelectorAll("button.done").forEach(b => b.addEventListener("click"
   if (b.dataset.timer) { clearTimeout(+b.dataset.timer); delete b.dataset.timer; li.classList.remove("gone"); b.textContent = "done"; b.setAttribute("aria-label", label.replace(/^Undo: /, "Mark done: ")); busy--; say("Kept in Now."); return; }
   busy++; li.classList.add("gone"); b.textContent = "undo"; b.setAttribute("aria-label", label.replace(/^Mark done: /, "Undo: ")); say("Marking it done in 5 seconds. Press undo to keep it.");
   b.dataset.timer = setTimeout(async () => {
-    delete b.dataset.timer;
-    try { say(await act({ op: "done", text: b.dataset.t })); setTimeout(reload, 2500); }
-    catch (e) { li.classList.remove("gone"); b.textContent = "done"; busy--; say(e.message); }
+    delete b.dataset.timer; b.disabled = true;
+    try { say(await act({ op: "done", text: b.dataset.t })); b.textContent = "done"; b.setAttribute("aria-label", label.replace(/^Mark done: /, "Done: ")); setTimeout(reload, 2500); }
+    catch (e) { li.classList.remove("gone"); b.disabled = false; b.textContent = "done"; b.setAttribute("aria-label", label); busy--; say(e.message); }
   }, 5000);
 }));
 async function add() {
