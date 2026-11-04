@@ -191,10 +191,10 @@ click through and mark up? Or we keep going here." Clicking beats typing
 paragraphs, which is the biggest barrier in setup. On yes, use the `lavish`
 skill with its `input` playbook: one card per piece above, your
 recommendation preselected, alternatives one click away, a short note field
-on each. Wait for their feedback with `lavish-axi poll`, apply it, and
-confirm the result here in chat in 3–5 lines. On no, stay in text and don't
-offer pages again unless they ask. Record the answer ("pages: yes/no") in
-"About the person".
+on each. Wait for their feedback with `npx -y lavish-axi@0.1.87 poll <file>`,
+apply it, and confirm the result here in chat in 3–5 lines. On no, stay in
+text and don't offer pages again unless they ask. Record the answer
+("pages: yes/no") in "About the person".
 
 Offer to `/grill-me` any part they're unsure about. Ask: "Build it like this?"
 Adjust until yes.
