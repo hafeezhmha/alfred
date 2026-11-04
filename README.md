@@ -170,8 +170,9 @@ names the likely snags, and you agree what to do if they happen.
 >
 > **First step (2 min):** open `fixtures/merchants.json` and copy the second merchant ID.
 
-No dashboard to keep up. No streak. No red numbers. No planning meeting
-every morning. Lost the thread at 3 pm? "I'm lost" brings back the plan and one next action.
+No dashboard to keep up (the optional page fills itself in). No streak. No
+red numbers. No planning meeting every morning. Lost the thread at 3 pm?
+"I'm lost" brings back the plan and one next action.
 A new thought? "For Sunday: should I drop the course?" waits for the meeting
 instead of eating your afternoon.
 
@@ -411,7 +412,7 @@ Want one of these sooner, or something else entirely?
 | `phone.md` | Notes you add from your phone (GitHub app); the next backup moves them into the Inbox. |
 | `areas/` | One folder per life area (health, money, work...) with its goals and decisions. |
 | `archive/` | Old plans and old log entries. Kept, never nagged about. |
-| `private/` | Git-ignored. For anything you'd never want on a server. |
+| `private/` | Git-ignored. For anything you'd never want on GitHub. |
 | `AGENTS.md` | Who ALFRED is and the rules he follows with you, every session, in every agent. |
 | `CLAUDE.md` | Tiny pointer so Claude Code finds `AGENTS.md`. |
 | `.claude/` | The three commands, the rituals they run (`rituals/`), the skills behind them, the hooks (`settings.json`) and the page (`page.py`). |
@@ -509,7 +510,8 @@ the size of `AGENTS.md`) and, for every failed check, a page in `failures/`
 with the prompt, the reply and the files behind it, ready to read or to
 hand to a model to fix the next version.
 
-**Latest full run** (Haiku 4.5, 5 runs, 2026-09-26): **78 of 80 checks.**
+**Latest full run** (Haiku 4.5, 5 runs, 2026-09-26, before the 2026-10-09
+restructure into Sunday meetings and weekdays): **78 of 80 checks.**
 
 | Check | Passed |
 |---|---|
@@ -590,7 +592,7 @@ OpenCode, aren't measured yet.
   ([arXiv 2310.01798](https://arxiv.org/abs/2310.01798)), and pass rates
   over several runs, not one ([τ-bench, arXiv 2406.12045](https://arxiv.org/abs/2406.12045)).
 
-Tests: 361 launcher checks run on Linux and macOS in CI, plus shellcheck.
+Tests: over 370 launcher checks run on Linux and macOS in CI, plus shellcheck.
 
 </details>
 
