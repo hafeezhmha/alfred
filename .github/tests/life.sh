@@ -786,6 +786,12 @@ if command -v python3 >/dev/null && command -v curl >/dev/null; then
   lacks "page doesn't serve a week this old as today" "$out" "cafe, deck first"
   lacks "nor its outcomes" "$out" "Two gym sessions"
   has "page says the week is over" "$out" "The last agreed week is over"
+  fresh setup
+  lacks "page has no first step without ADHD mode" "$(python3 -I .claude/page.py html)" "first step"
+  touch .claude/.adhd-always
+  has "ADHD mode: the page ends on n1 as the first step" "$(python3 -I .claude/page.py html)" '<p class="lab">first step</p><p class="next"><b>Retry tests from case 3'
+  ./life log --stopped "open the fixtures file" >/dev/null
+  has "today's stopped-at point is the first step" "$(python3 -I .claude/page.py html)" '<p class="lab">first step</p><p class="next"><b>open the fixtures file'
 fi
 
 # --- help is agent-first

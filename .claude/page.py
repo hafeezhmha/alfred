@@ -2,7 +2,8 @@
 """ALFRED's page: a calm view of today in the browser, served on loopback.
 
 The markdown files are the only source; this keeps no state of its own. It
-reads queue.md, week.md, current.md and the name in AGENTS.md, and it writes
+reads queue.md, week.md, current.md, the name in AGENTS.md and whether ADHD
+mode is on (.claude/.adhd-always, its reading rules), and it writes
 only by running ./life (done, add), so ids, dates and the Now limit stay the
 launcher's job. Standard library only. Run it through the launcher:
 
@@ -168,9 +169,17 @@ def render():
     else:
         left, left_meta = "Nothing recorded yet.", ""
 
+    # ADHD mode's reading rules end on the first step, bolded. As in ./life resume:
+    # today's stopped-at point, else the first Now item.
+    first = ""
+    if (ROOT / ".claude" / ".adhd-always").exists():
+        now_items = items(queue, "Now")
+        first = s[2] if s and s[2] and days_since(s[0]) == 0 else now_items[0] if now_items else ""
+    step = f'<div class="nextrow"><p class="lab">first step</p><p class="next"><b>{inline(first)}</b></p></div>' if first else ""
+
     hud = (f'<div class="hud"><div><p class="lab">where you left off</p><h1>{left}</h1>'
            f'<p class="meta">{left_meta}</p>'
-           f'<div class="nextrow"><p class="lab">today, as agreed</p><p class="next">{today}</p></div></div></div>')
+           f'<div class="nextrow"><p class="lab">today, as agreed</p><p class="next">{today}</p></div>{step}</div></div>')
 
     if "## Now" not in queue:
         now_card = card("now", '<p class="muted">Your tasks live in another app (see queue.md). Ask ALFRED what today holds.</p>')
