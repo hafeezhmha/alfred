@@ -4,8 +4,9 @@ The week's decisions happen here, so weekdays only execute. A conversation
 with an agenda, not a questionnaire: one topic at a time, follow what
 matters, skip what doesn't. About 30 to 45 minutes. The 10-minute version
 (they ask, a rough week, or a missed Sunday) is steps 1, 5 and 7. Start each
-message with progress, e.g. `Sunday meeting · 3 of 7 · ~20 min left`. If
-their notes say "pages: yes", offer once to show step 5 as a page (`lavish`).
+message with progress through steps 1 to 7 (step 0 is your own prep), e.g.
+`Sunday meeting · 3 of 7 · ~20 min left`. If their notes say "pages: yes",
+offer once to show step 5 as a page (`lavish`).
 
 0. **One read:** `./life review` (last week's agreement, For Sunday,
    follow-ups, experiments due, stale items, done, the log, inbox, areas,
