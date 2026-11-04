@@ -405,7 +405,7 @@ Want one of these sooner, or something else entirely?
 | File / folder | What it does |
 |---|---|
 | `context.md` | Your life map: areas, people, commitments, how your brain works. Changes rarely. |
-| `current.md` | Where you stopped, newest first. Old entries tidy themselves into `archive/` weekly. |
+| `current.md` | Where you stopped, newest first. Old entries tidy themselves into `archive/` weekly; the last "Stopped at" always stays. |
 | `queue.md` | Open loops: Now (max 3), Next, Waiting on, Inbox, Someday, Done this week. |
 | `week.md` | What the Sunday meeting agreed: outcomes, a line per day, likely snags, the list for next Sunday. |
 | `preferences.md` | How you work, by evidence: what you said, what he's seen, what you're trying, what you dropped. |

@@ -1223,19 +1223,25 @@ cmd_archive() { # move current.md entries older than 4 weeks to archive/current-
   work="$(mktemp -d)"
   trap 'rm -rf "$work"' EXIT
   # The newest dated entry always stays, so status has something to show.
+  # So does the newest one with a "Stopped at", however old, so someone back
+  # after a month still sees where they stopped (the first pass finds it).
   # Undated "## " sections stay too; only dated, old entries move.
   # Headings inside ``` fences (the entry-shape example) are not entries.
   C="$cutoff" W="$work" awk '
     BEGIN { dest = "keep" }
     { sub(/\r$/, "") }
+    FNR == 1 { fence = 0 }
     /^```/ { fence = !fence }
+    NR == FNR { if (!fence && /^## /) cur = ($0 ~ /^## 20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]/) ? ++n : 0
+                if (!fence && cur && !st && /^Stopped at:/ && !/^Stopped at: *next week.s focus:/) st = cur
+                next }
     !fence && /^## / { dest = "keep"
              if (match($0, /^## 20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]/) && dated++) {
                d = substr($0, 4, 10)
-               if (d < ENVIRON["C"]) { dest = substr(d, 1, 4); moved++ } } }
+               if (d < ENVIRON["C"] && dated != st) { dest = substr(d, 1, 4); moved++ } } }
     { print > (ENVIRON["W"] "/" dest) }
     END { print moved + 0 > (ENVIRON["W"] "/count") }
-  ' current.md
+  ' current.md current.md
   moved="$(cat "$work/count")"
   if [ "$moved" = 0 ]; then
     echo "Nothing to archive: current.md has no entries older than $cutoff."; return 0
@@ -1370,7 +1376,7 @@ rituals and the stop gate
   ./life safety                   crisis-language net on the person's message; the UserPromptSubmit hook in Claude Code and Codex
 upkeep
   ./life reviewed                 (no flags) just stamp the review done
-  ./life archive                  move current.md entries older than 4 weeks to archive/
+  ./life archive                  move current.md entries older than 4 weeks to archive/ (the last stopped-at stays)
   ./life check                    structure problems, each with its fix
   ./life guard                    template repo only: refuse a commit carrying personal data (pre-commit hook: git config core.hooksPath .github/hooks)
   ./life nudge on HH:MM [private] | off | test    daily desktop nudge, only on days ALFRED wasn't opened

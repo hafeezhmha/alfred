@@ -152,6 +152,16 @@ printf '# Current\n\n## 2020-01-01 — ancient\n\nx\n' > current.md
 ./life archive >/dev/null
 has "archive keeps only entry" "$(cat current.md)" "## 2020-01-01"
 
+# back after a month: the newest entry has no stopped-at, so the old one that does stays
+printf '# Current\n\n## %s — Sunday meeting\n\nWorking on: next week'"'"'s focus: x\n\n## %s — old copy\n\nStopped at: next week'"'"'s focus: y\n\n## %s — work\n\nStopped at: E.\n\n## %s — older\n\nStopped at: F.\n' \
+  "$TODAY" "$(days_ago 35)" "$(days_ago 40)" "$(days_ago 45)" > current.md
+./life archive >/dev/null
+c="$(cat current.md)"
+has "archive keeps the last stopped-at, however old" "$c" "Stopped at: E."
+lacks "archive still moves the older ones" "$c" "Stopped at: F."
+lacks "an old copy's focus line is not a stopped-at" "$c" "focus: y"
+has "status still shows where they stopped" "$(./life status)" "  at: E."
+
 # --- start
 fresh setup
 out="$(./life start)"
@@ -693,7 +703,7 @@ lacks "only on the first session back" "$(./life status)" "back: first session"
 
 # --- resume: back after a gap
 fresh setup
-sed -i.bak "s/^## 2026-09-24/## $(days_ago 1)/" current.md  # inside the meeting's four-week archive window
+sed -i.bak "s/^## 2026-09-24/## $(days_ago 40)/" current.md  # past the meeting's four-week archive window: the last stopped-at stays anyway
 ./life week set --outcome "Ship the deck" --day "Mon: cafe, deck first" >/dev/null
 out="$(LIFE_DOW=1 ./life resume)"
 has "resume shows today" "$out" "today: Mon: cafe, deck first"
