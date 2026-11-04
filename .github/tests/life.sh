@@ -682,6 +682,7 @@ lacks "only on the first session back" "$(./life status)" "back: first session"
 
 # --- resume: back after a gap
 fresh setup
+sed -i.bak "s/^## 2026-09-24/## $(days_ago 1)/" current.md  # inside the meeting's four-week archive window
 ./life week set --outcome "Ship the deck" --day "Mon: cafe, deck first" >/dev/null
 out="$(LIFE_DOW=1 ./life resume)"
 has "resume shows today" "$out" "today: Mon: cafe, deck first"
