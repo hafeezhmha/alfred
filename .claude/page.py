@@ -98,6 +98,9 @@ def stopped():
         if not ents:
             continue
         e = ents[-1]
+        if re.match(r"Stopped at:\s*next week.s focus:", line):  # older copies logged the Sunday focus here
+            label = None
+            continue
         m = re.match(r"(Working on|Done|Stopped at|Energy|Their words|Next):\s*(.*)", line)
         if m:
             label = m.group(1)
@@ -148,9 +151,12 @@ def render():
     week, queue = read("week.md"), read("queue.md")
 
     agreed = re.search(r"^Agreed: (20\d\d-\d\d-\d\d)", week, re.M)
+    stale = agreed and (days_since(agreed.group(1)) or 0) >= 14  # too old to steer today, as in ./life status
+    agreed = None if stale else agreed
     day = DAYS[now.weekday()]
     line = next((d for d in items(week, "Days") if d.lower().startswith(day.lower())), "") if agreed else ""
-    today = inline(re.sub(r"^\w+:\s*", "", line)) if line else "Nothing agreed for today."
+    today = (inline(re.sub(r"^\w+:\s*", "", line)) if line else
+             "The last agreed week is over. Now is the plan." if stale else "Nothing agreed for today.")
 
     s = stopped()
     if s:

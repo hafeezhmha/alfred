@@ -751,6 +751,20 @@ if command -v python3 >/dev/null && command -v curl >/dev/null; then
   has "start opens the page when on" "$(curl -s "$U/whoami")" "\"root\""
   python3 -I .claude/page.py stop
   unset LIFE_PAGE_NO_BROWSER LIFE_PAGE_PORT
+  fresh setup
+  L="## $TODAY — Sunday meeting" awk '!d && /^## 20/ { print ENVIRON["L"]; print ""; print "Stopped at: next week'"'"'s focus: Ship the deck"; print ""; d = 1 } { print }' \
+    current.md > c.tmp && mv c.tmp current.md
+  out="$(python3 -I .claude/page.py html)"
+  lacks "page skips an old copy's focus line" "$out" "focus: Ship the deck"
+  has "and shows the stopped-at before it" "$out" "test case 3 of 5"
+  d="$(python3 -c 'import datetime; print(("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")[datetime.date.today().weekday()])')"
+  ./life week set --outcome "Two gym sessions" --day "$d: cafe, deck first" >/dev/null
+  has "page shows today's agreed line" "$(python3 -I .claude/page.py html)" "cafe, deck first"
+  awk -v l="Agreed: $(days_ago 20) at the Sunday meeting." '/^Agreed:/{print l; next} {print}' week.md > w.tmp && mv w.tmp week.md
+  out="$(python3 -I .claude/page.py html)"
+  lacks "page doesn't serve a week this old as today" "$out" "cafe, deck first"
+  lacks "nor its outcomes" "$out" "Two gym sessions"
+  has "page says the week is over" "$out" "The last agreed week is over"
 fi
 
 # --- help is agent-first
