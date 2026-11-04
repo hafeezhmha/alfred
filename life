@@ -701,7 +701,7 @@ add_days() { date -d "+$1 days" +%Y-%m-%d 2>/dev/null || date -v+"$1"d +%Y-%m-%d
 items() { section "$1" "$2" | grep '^- ' | sed 's/^- //' || true; }   # the "- " lines of one section
 week_agreed() { [ -f week.md ] && sed -n 's/^Agreed: \(20[0-9][0-9]-[01][0-9]-[0-3][0-9]\).*/\1/p' week.md | head -1 || true; }
 personal_only() { is_template && die "this is the public ALFRED template (dev mode); personal writes go in a personal copy" || true; }
-need_file() { [ -f "$1" ] || die "no $1 here. restore it from the template: git checkout upstream/main -- $1 (or copy it from the template repo)"; }
+need_file() { [ -f "$1" ] || die "no $1 here. ./life update adds a fresh one from the template (on their yes: ./life update --apply)"; }
 
 md_append() { # md_append file "Section" "- line": the line goes at the end of that section
   tmp="$(mktemp)"

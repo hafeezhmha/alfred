@@ -628,6 +628,7 @@ cd "$REPO" && rm -rf "$B" "$P" "$U"
 # --- the week: Sunday decides, weekdays confirm
 fresh setup
 has "no week yet" "$(./life status)" "week: not agreed yet"
+mv week.md week.bak; has "a missing week.md points to update" "$(./life week 2>&1)" "./life update adds a fresh one"; mv week.bak week.md
 out="$(./life week set --day "Mon: cafe" 2>&1)"; rc=$?; [ $rc = 2 ] && ok || bad "week set needs an outcome" "$out"
 out="$(./life week set --outcome a --outcome b --outcome c --outcome d 2>&1)"; has "at most 3 outcomes" "$out" "at most 3 outcomes"
 out="$(./life week set --outcome a --day "Someday: x" 2>&1)"; has "day starts with the day" "$out" "--day starts with the day"
