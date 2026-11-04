@@ -188,8 +188,16 @@ mkdir -p "$T/stub" "$T/home"
 for c in launchctl systemctl; do printf '#!/bin/sh\necho "%s $*" >> "%s/calls"\n' "$c" "$T" > "$T/stub/$c"; chmod +x "$T/stub/$c"; done
 out="$(HOME="$T/home" PATH="$T/stub:$PATH" ./life nudge on 7:5 2>&1)"; rc=$?
 [ $rc != 0 ] && ok || bad "nudge rejects bad time" "$out"
+legacy() { # the units' names before the rename to ALFRED
+  mkdir -p "$T/home/Library/LaunchAgents" "$T/home/.config/systemd/user"
+  touch "$T/home/Library/LaunchAgents/com.life-os.nudge.plist" "$T/home/.config/systemd/user/life-os-nudge.timer" "$T/home/.config/systemd/user/life-os-nudge.service"
+}
+legacy
 out="$(HOME="$T/home" PATH="$T/stub:$PATH" ./life nudge on 09:05 2>&1)"
 has "nudge on confirms" "$out" "every day at 09:05"
+left="$(find "$T/home" -name '*life-os*')"
+[ -z "$left" ] && ok || bad "nudge on removes the old-named units, so there is one nudge" "$left"
+has "and stops the old timer" "$(cat "$T/calls")" "--user disable --now life-os-nudge.timer"
 if [ "$(uname)" = Darwin ]; then
   p="$T/home/Library/LaunchAgents/com.alfred.nudge.plist"
   has "launchd hour" "$(cat "$p")" "<key>Hour</key><integer>9</integer>"
@@ -201,7 +209,7 @@ else
   has "systemd path" "$(cat "$T/home/.config/systemd/user/alfred-nudge.service")" "ExecStart=/bin/bash \"$T/life\" nudge"
   has "systemctl enable" "$(cat "$T/calls")" "--user enable --now alfred-nudge.timer"
 fi
-HOME="$T/home" PATH="$T/stub:$PATH" ./life nudge off >/dev/null
+legacy; HOME="$T/home" PATH="$T/stub:$PATH" ./life nudge off >/dev/null
 left="$(find "$T/home" -type f)"
 [ -z "$left" ] && ok || bad "nudge off removes schedule" "$left"
 [ ! -f .life/nudge ] && ok || bad "nudge off removes config"

@@ -962,6 +962,7 @@ cmd_start() { # the whole session-start read, in one call, for every agent
 NUDGE_CONF=".life/nudge"
 LAUNCHD_PLIST="$HOME/Library/LaunchAgents/com.alfred.nudge.plist"
 SYSTEMD_DIR="$HOME/.config/systemd/user"
+LEGACY_PLIST="$HOME/Library/LaunchAgents/com.life-os.nudge.plist"   # life-os-nudge: the units' name before the rename
 
 nudge_text() { # one line, the first Now item if there is one; never a count or a reproach
   if grep -q private "$NUDGE_CONF" 2>/dev/null; then
@@ -988,6 +989,7 @@ nudge_on() {
   h=$((10#${1%:*})); m=$((10#${1#*:}))
   [ "$h" -lt 24 ] || { echo "Hour must be 00-23."; exit 1; }
   mkdir -p .life; echo "$*" > "$NUDGE_CONF"
+  nudge_unschedule "$LEGACY_PLIST" life-os-nudge   # never two nudges
   if [ "$(uname)" = Darwin ]; then
     mkdir -p "$(dirname "$LAUNCHD_PLIST")"
     cat > "$LAUNCHD_PLIST" <<EOF
@@ -1016,13 +1018,18 @@ EOF
   command -v osascript >/dev/null || command -v notify-send >/dev/null || echo "note: no notify-send found; install libnotify so the nudge can show."
 }
 
-nudge_off() {
-  if [ -f "$LAUNCHD_PLIST" ]; then launchctl unload "$LAUNCHD_PLIST" 2>/dev/null || true; rm -f "$LAUNCHD_PLIST"; fi
-  if [ -f "$SYSTEMD_DIR/alfred-nudge.timer" ]; then
-    systemctl --user disable --now alfred-nudge.timer >/dev/null 2>&1 || true
-    rm -f "$SYSTEMD_DIR/alfred-nudge.timer" "$SYSTEMD_DIR/alfred-nudge.service"
+nudge_unschedule() { # nudge_unschedule plist unit: stop and remove that schedule, if it is there
+  if [ -f "$1" ]; then launchctl unload "$1" 2>/dev/null || true; rm -f "$1"; fi
+  if [ -f "$SYSTEMD_DIR/$2.timer" ]; then
+    systemctl --user disable --now "$2.timer" >/dev/null 2>&1 || true
+    rm -f "$SYSTEMD_DIR/$2.timer" "$SYSTEMD_DIR/$2.service"
     systemctl --user daemon-reload 2>/dev/null || true
   fi
+}
+
+nudge_off() {
+  nudge_unschedule "$LAUNCHD_PLIST" alfred-nudge
+  nudge_unschedule "$LEGACY_PLIST" life-os-nudge
   rm -f "$NUDGE_CONF"
   echo "Nudge off."
 }
