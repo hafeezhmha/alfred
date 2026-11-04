@@ -597,10 +597,11 @@ has "the GitHub copy has the Inbox" "$(git -C "$B/r.git" show HEAD:queue.md)" "c
 
 # --- update: the template's code in, their data untouched
 U="$(mktemp -d)"; cp -R "$REPO/life" "$REPO/AGENTS.md" "$REPO/CLAUDE.md" "$REPO/.claude" "$U/" 2>/dev/null
+mkdir -p "$U/.github" && cp -R "$REPO/.github/hooks" "$U/.github/"
 mkdir -p "$U/.life"; printf 'template week\n' > "$U/week.md"
 ( cd "$U" && echo "# a new rule" >> .claude/rituals/eod.md && echo "Contract line from upstream." >> AGENTS.md \
   && git init -q . && git add -A && git -c user.email=t@x -c user.name=t commit -qm t )
-cp current.md current.before; rm -f week.md
+cp current.md current.before; rm -f week.md; git config --unset core.hooksPath
 out="$(LIFE_TEMPLATE_URL="$U" ./life update)"
 has "update lists what changed" "$out" ".claude/rituals/eod.md"
 has "update offers a missing data file" "$out" "week.md(new)"
@@ -612,6 +613,7 @@ has "update brought the contract" "$(cat AGENTS.md)" "Contract line from upstrea
 has "update kept About the person" "$(cat AGENTS.md)" "Kavya"
 cmp -s current.md current.before && ok || bad "update never touches their log"
 has "a missing data file is added" "$(cat week.md)" "template week"
+has "update turns on the push guard in an older copy" "$(git config core.hooksPath)" ".github/hooks"
 has "a second update is up to date" "$(LIFE_TEMPLATE_URL="$U" ./life update)" "ok: up to date"
 cd "$REPO" && rm -rf "$B" "$P" "$U"
 
