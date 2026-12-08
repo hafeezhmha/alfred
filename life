@@ -962,6 +962,7 @@ cmd_start() { # the whole session-start read, in one call, for every agent
 NUDGE_CONF=".life/nudge"
 LAUNCHD_PLIST="$HOME/Library/LaunchAgents/com.alfred.nudge.plist"
 SYSTEMD_DIR="$HOME/.config/systemd/user"
+AUTOSTART_DIR="$HOME/.config/autostart"
 LEGACY_PLIST="$HOME/Library/LaunchAgents/com.life-os.nudge.plist"   # life-os-nudge: the units' name before the rename
 
 nudge_text() { # one line, the first Now item if there is one; never a count or a reproach
@@ -1010,6 +1011,11 @@ EOF
     printf '[Unit]\nDescription=ALFRED daily nudge\n\n[Timer]\nOnCalendar=*-*-* %02d:%02d:00\nPersistent=true\n\n[Install]\nWantedBy=timers.target\n' "$h" "$m" > "$SYSTEMD_DIR/alfred-nudge.timer"
     systemctl --user daemon-reload
     systemctl --user enable --now alfred-nudge.timer >/dev/null 2>&1
+    # With an encrypted home (ecryptfs) and linger on, the user manager starts at
+    # boot before the home is mounted, never sees the timer, and the nudge dies at
+    # the first reboot. Starting it again at login fixes that; elsewhere it's a no-op.
+    mkdir -p "$AUTOSTART_DIR"
+    printf '[Desktop Entry]\nType=Application\nName=ALFRED nudge\nExec=sh -c "systemctl --user daemon-reload; systemctl --user start alfred-nudge.timer"\nNoDisplay=true\nX-GNOME-Autostart-enabled=true\n' > "$AUTOSTART_DIR/alfred-nudge.desktop"
   else
     echo "No launchd or systemd user session here (WSL?). To schedule it yourself, run daily: bash \"$ROOT/life\" nudge"
     return 0
@@ -1025,6 +1031,7 @@ nudge_unschedule() { # nudge_unschedule plist unit: stop and remove that schedul
     rm -f "$SYSTEMD_DIR/$2.timer" "$SYSTEMD_DIR/$2.service"
     systemctl --user daemon-reload 2>/dev/null || true
   fi
+  rm -f "$AUTOSTART_DIR/$2.desktop"
 }
 
 nudge_off() {

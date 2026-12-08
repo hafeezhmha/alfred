@@ -218,6 +218,7 @@ else
   has "systemd time" "$(cat "$T/home/.config/systemd/user/alfred-nudge.timer")" "OnCalendar=*-*-* 09:05:00"
   has "systemd path" "$(cat "$T/home/.config/systemd/user/alfred-nudge.service")" "ExecStart=/bin/bash \"$T/life\" nudge"
   has "systemctl enable" "$(cat "$T/calls")" "--user enable --now alfred-nudge.timer"
+  has "autostart restarts the timer at login" "$(cat "$T/home/.config/autostart/alfred-nudge.desktop" 2>&1)" "systemctl --user start alfred-nudge.timer"
 fi
 legacy; HOME="$T/home" PATH="$T/stub:$PATH" ./life nudge off >/dev/null
 left="$(find "$T/home" -type f)"
